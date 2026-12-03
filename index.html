@@ -636,6 +636,8 @@ footer{border-top:1px solid var(--line);padding:56px 24px 60px;text-align:center
     <a class="indent" href="#p-digiinfo" data-target="experience"><span class="fdot" style="background:#6b4fa8"></span>DigiInfoMarket.ts</a>
     <a class="indent" href="#p-alphaodds" data-target="experience"><span class="fdot" style="background:#2d5cb8"></span>AlphaOdds.ts</a>
     <a class="indent" href="#p-aibiz" data-target="experience"><span class="fdot" style="background:#3d6dd8"></span>AIBusinessPlatform.ts</a>
+    <a class="indent" href="#p-liveops" data-target="experience"><span class="fdot" style="background:#c2410c"></span>LiveOPS.java</a>
+    <a class="indent" href="#p-nexalotto" data-target="experience"><span class="fdot" style="background:#b91c1c"></span>NexaLotto.java</a>
     <a class="indent" href="#p-infra" data-target="experience"><span class="fdot" style="background:#7080a0"></span>bigdata-infra.md</a>
   </details>
   <details>
@@ -1073,6 +1075,65 @@ footer{border-top:1px solid var(--line);padding:56px 24px 60px;text-align:center
           </ul>
           <div class="envtags">
             <span class="envtag">Python 3.10+ / FastAPI</span><span class="envtag">Java 17 + Spring Boot 3</span><span class="envtag">Go</span><span class="envtag">Kafka</span><span class="envtag">Redis</span><span class="envtag">Nginx</span><span class="envtag">PostgreSQL + pgvector</span><span class="envtag">SQLite</span><span class="envtag">Next.js 14</span><span class="envtag">Docker Compose</span><span class="envtag">GitHub Actions</span>
+          </div>
+        </div>
+      </details>
+      <details class="proj" id="p-liveops">
+        <summary>
+          <span class="fdot" style="background:#c2410c"></span>
+          <span class="pname">LiveOPS</span>
+          <span class="pdesc zh">直播 + 游戏聚合运营平台（CP 产品线）</span>
+          <span class="pdesc en">Live streaming + game aggregation platform (CP product line)</span>
+          <span class="fold">▸</span>
+        </summary>
+        <div class="pbody">
+          <h5><span class="zh">项目背景</span><span class="en">Background</span></h5>
+          <p class="zh">CP 产品线业务开发，已上线生产。面向会员的直播 + 游戏聚合平台：PC / H5 / iOS / 安卓多端用户端 + 运营后台 + Java 后端。直播源与游戏场馆来自合作方开放接口，平台负责会员、钱包账本、充值提现、推广分佣与运营管理。</p>
+          <p class="en">CP product line, in production. Member-facing live streaming + game aggregation platform: PC / H5 / iOS / Android clients, an ops console, and a Java backend. Streams and game venues come from partner open APIs; the platform owns members, the wallet ledger, deposits and withdrawals, referral commissions, and operations.</p>
+          <h5><span class="zh">技术架构</span><span class="en">Architecture</span></h5>
+          <p class="zh">Java 21 + Spring Boot 4 多模块：settlement-core（纯 Java 金额 / 流水 / 分佣 / 等级计算，无框架依赖）+ domain-core（领域端口与值对象，外部供应商适配器接口）+ app-api（会员 / 员工 / 回调三条 Spring Security 过滤器链，员工接口只在后台域名开放）+ app-jobs（直播源同步、注单同步、场馆对账等定时任务）+ Flyway 迁移。Spring Session JDBC + JdbcClient + PostgreSQL；OpenAPI 契约，problem+json 统一错误；前端 Next.js（PC / H5 / 后台），原生 App 为 Capacitor 壳加载 H5。</p>
+          <p class="en">Java 21 + Spring Boot 4 multi-module: settlement-core (framework-free money / turnover / commission / level math) + domain-core (domain ports and value objects, vendor adapter interfaces) + app-api (separate Spring Security filter chains for members, staff, and callbacks; staff APIs only on the admin domain) + app-jobs (stream sync, bet-record sync, venue reconciliation) + Flyway migrations. Spring Session JDBC + JdbcClient + PostgreSQL; OpenAPI contract, problem+json errors; Next.js PC / H5 / admin, Capacitor shells for the native apps.</p>
+          <h5><span class="zh">职责范围</span><span class="en">What I owned</span></h5>
+          <ul>
+            <li>💰 <span class="zh"><b>钱包账本与资金批次</b> — 充值、游戏带入带出、钻石兑换、提现统一入账；提现流水按资金批次计算（充值倍数、游戏有效投注按游戏倍数抵扣），满足条件时自动豁免剩余流水；风控冻结期间禁止兑换。</span><span class="en"><b>Wallet ledger and funding batches</b> — deposits, game transfers in/out, diamond exchange, and withdrawals all post to one ledger; withdrawal turnover is tracked per funding batch (deposit multiplier, valid bets offset by per-game multiplier), with an automatic waiver when conditions are met; exchange is blocked during a risk freeze.</span></li>
+            <li>🎮 <span class="zh"><b>游戏场馆接入</b> — 场馆开放 API（HMAC 签名）统一适配器，多场馆按配置展开；进入游戏自动带入付费现金、退出带回；转账超时先核实，查无此单按原单重提，超过上限转人工；同一玩家的在途余额查询合并，限流时退避重签。</span><span class="en"><b>Game venue integration</b> — one HMAC-signed venue API adapter, expanded per venue by config; paid cash moves in on entry and back on exit; timed-out transfers are verified first, resubmitted as the original order if not found, and escalated to staff past the retry limit; concurrent balance queries per player are coalesced, with backoff and re-signing on rate limits.</span></li>
+            <li>🏦 <span class="zh"><b>充值 / 提现</b> — 多家代收通道（含 USDT）适配器按配置接入，回调验签；手续费承担方可配置（平台 / 用户 / 分别承担）；提现审核与在途提现、风控冻结校验；接口幂等键防重复提交。</span><span class="en"><b>Deposits / withdrawals</b> — multiple pay-in channels (incl. USDT) behind config-driven adapters with signed callbacks; fee bearer configurable (platform / member / split); withdrawal review with in-flight and risk-freeze checks; idempotency keys against duplicate submits.</span></li>
+            <li>🤝 <span class="zh"><b>推广与等级</b> — 会员邀请码一级推广，游戏 / 直播佣金按方案比例 × 分配比例结算，金额截断规则与钱包入账一致；等级经验规则开关化。</span><span class="en"><b>Referrals and levels</b> — one-tier member referral codes; game / live commissions = plan rate × allocation ratio, truncated the same way the wallet posts; level XP rules behind switches.</span></li>
+            <li>📡 <span class="zh"><b>直播源同步</b> — 任务进程持续同步合作方在线主播与公开流，按访客国家隐藏地区受限主播，长期离线自动清理；主播图片走本站代理（只取公网 http(s)、限时限大小、分级缓存），公开目录按 IP 限流。</span><span class="en"><b>Stream sync</b> — the jobs process keeps partner online performers and public streams in sync, hides geo-restricted performers by visitor country, and prunes long-offline profiles; performer images go through a same-site proxy (public http(s) only, time and size limits, tiered caching); the public directory is rate-limited per IP.</span></li>
+            <li>🔐 <span class="zh"><b>账号安全</b> — 找回密码改为安全问题登录，错误统一返回、不暴露账号状态，按账号与 IP 双维度计错锁定；会员无操作自动退出（多标签页共享活动时间）；后台岗位权限与审计日志。</span><span class="en"><b>Account security</b> — password recovery via security-question login with uniform errors that do not reveal account state, lockout counted per account and per IP; idle members are signed out (activity shared across tabs); staff role permissions and audit logs.</span></li>
+            <li>🌐 <span class="zh"><b>多语言与开放平台</b> — 中 / 英 / 日三语（手动选择 → 浏览器语言 → IP 国家），后端按 Accept-Language 返回文案；商户开放 API（HMAC）；Telegram 推广 Bot、在线客服、SMTP 按配置接入，未配置时明确提示未开通。</span><span class="en"><b>i18n and open platform</b> — Chinese / English / Japanese (manual choice → browser language → IP country), backend messages by Accept-Language; HMAC merchant open API; Telegram referral bot, live chat, and SMTP wired by config, with an explicit "not enabled" message when unset.</span></li>
+          </ul>
+          <div class="envtags">
+            <span class="envtag">Java 21</span><span class="envtag">Spring Boot 4</span><span class="envtag">Spring Security / Session JDBC</span><span class="envtag">Flyway / PostgreSQL 17</span><span class="envtag">Next.js</span><span class="envtag">Capacitor</span><span class="envtag">Docker</span>
+          </div>
+        </div>
+      </details>
+      <details class="proj" id="p-nexalotto">
+        <summary>
+          <span class="fdot" style="background:#b91c1c"></span>
+          <span class="pname">NexaLotto</span>
+          <span class="pdesc zh">数字彩积分平台（CP 产品线）</span>
+          <span class="pdesc en">Digital lottery points platform (CP product line)</span>
+          <span class="fold">▸</span>
+        </summary>
+        <div class="pbody">
+          <h5><span class="zh">项目背景</span><span class="en">Background</span></h5>
+          <p class="zh">CP 产品线业务开发，已上线。数字彩积分平台：八个彩种的开奖大厅与历史、遗漏分析与选号工具、积分参与、AI 合买、站长 / 会员两级运营、VIP 与推广；会员与站长共用响应式 Web / H5，员工使用 PC 运营后台。</p>
+          <p class="en">CP product line, live. Digital lottery points platform: draw hall and history for eight lottery types, omission analysis and number-picking tools, points participation, AI group buying, two-tier station-master / member operations, VIP and referrals; members and station masters share a responsive Web / H5 app, staff use a PC ops console.</p>
+          <h5><span class="zh">技术架构</span><span class="en">Architecture</span></h5>
+          <p class="zh">Java 21 + Spring Boot 4 + Spring Modulith 模块化单体，按包边界划分身份 / 目录 / 账本 / 会员 / 普通参与 / AI 合买 / 增长 / 报表 / 运营等领域模块。按职责拆成独立进程：app-api（权威业务命令）、app-compute（确定性计算与结果提案）、app-jobs（可信调度与账本调用）、app-crawl（隔离出网的开奖采集，不连业务库）、app-bootstrap（员工域为空时离线初始化首位员工）；calculation-core 纯计算内核不依赖 Spring / 数据库 / HTTP。OpenAPI 契约生成 TypeScript 客户端；Flyway + PostgreSQL 17；Next.js 双前端。</p>
+          <p class="en">Java 21 + Spring Boot 4 + Spring Modulith modular monolith, with package-bounded modules for identity / catalog / ledger / membership / participation / AI pools / growth / reporting / operations. Split into processes by responsibility: app-api (authoritative commands), app-compute (deterministic calculation and result proposals), app-jobs (trusted scheduling and ledger calls), app-crawl (egress-isolated draw collection with no business-DB access), app-bootstrap (offline first-staff setup only when the staff domain is empty); calculation-core is a pure kernel with no Spring / DB / HTTP. The OpenAPI contract generates the TypeScript client; Flyway + PostgreSQL 17; two Next.js frontends.</p>
+          <h5><span class="zh">职责范围</span><span class="en">What I owned</span></h5>
+          <ul>
+            <li>🎯 <span class="zh"><b>开奖采集与确认</b> — Java 定时任务读取固定公开开奖页（HTML / JSON），保存原始证据，服务端解析校验形成候选、独立复核确认；来源冲突、更正与恢复流程，开奖后遗漏、派奖与报表按下游事件更新。</span><span class="en"><b>Draw collection and confirmation</b> — Java scheduled jobs read fixed public draw pages (HTML / JSON), keep raw evidence, parse and validate server-side into candidates, then confirm by independent review; conflict, correction, and recovery flows; omissions, payouts, and reports update from downstream events.</span></li>
+            <li>🧮 <span class="zh"><b>计算内核</b> — 玩法规则、奖表、注数与积分计算和前端选号器同源，服务端为唯一报价来源，金标准用例锁定结果；遗漏统计（当前 / 平均 / 最大、组合遗漏）异步计算，可轮询、可取消。</span><span class="en"><b>Calculation kernel</b> — play rules, prize tables, bet counts, and points share one source with the number picker; the server is the only quote source, locked by golden-case tests; omission stats (current / average / max, combinations) run async, pollable and cancellable.</span></li>
+            <li>📒 <span class="zh"><b>积分账本</b> — 会员 / 站长额度与积分流水、全局双边账本与对账，同一笔业务的全部分录可追溯；参与下单用稳定幂等键，结果未知时可恢复。</span><span class="en"><b>Points ledger</b> — member / station-master quotas and points history, a global double-entry ledger with reconciliation, every entry of a business action traceable; participation uses stable idempotency keys with recovery when the outcome is unknown.</span></li>
+            <li>🤖 <span class="zh"><b>AI 合买</b> — 项目与期次生命周期、认购报价确认、余额与 AI 日额度双约束、开奖后按规则分配并支持人工 / 自动发放，规则调整时旧期保留原口径。</span><span class="en"><b>AI group buying</b> — project and issue lifecycle, subscription quote confirmation, balance plus daily AI quota constraints, post-draw allocation with manual or automatic payout; past issues keep their original rules when rules change.</span></li>
+            <li>🏪 <span class="zh"><b>站长与运营</b> — 站长名下会员、加减分、邀请与统计；后台目录 / 期次 / 开奖复核 / 大师策略 / VIP / 推广配置，整表单草稿 + CAS 防并发覆盖。</span><span class="en"><b>Station masters and ops</b> — station-master members, point adjustments, invites, and stats; admin catalog / issues / draw review / master strategies / VIP / referral config, with whole-form drafts and CAS against concurrent overwrites.</span></li>
+            <li>🛡 <span class="zh"><b>安全与发布</b> — 会员与员工双安全域，员工 MFA、权限、审计与受控账号恢复；CSRF 与身份版本防旧会话；最小权限数据库角色、非 root 镜像、SBOM / 漏洞扫描、备份恢复演练。</span><span class="en"><b>Security and release</b> — separate member and staff security domains; staff MFA, permissions, audit, and controlled account recovery; CSRF and identity versioning against stale sessions; least-privilege DB roles, non-root images, SBOM / vulnerability scans, backup-restore drills.</span></li>
+          </ul>
+          <div class="envtags">
+            <span class="envtag">Java 21</span><span class="envtag">Spring Boot 4</span><span class="envtag">Spring Modulith</span><span class="envtag">Flyway / PostgreSQL 17</span><span class="envtag">Next.js 16</span><span class="envtag">OpenAPI / TypeScript</span>
           </div>
         </div>
       </details>
