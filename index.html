@@ -792,10 +792,10 @@ footer{border-top:1px solid var(--line);padding:56px 24px 60px;text-align:center
       <p class="lede en">From Spring MVC monoliths to Spring Boot microservices; from Hibernate JDBC to PyODPS; from single-node Tomcat to Docker / Kubernetes; from blocking I/O to Apache Flink streaming; from classic REST to FastAPI plus LangGraph multi-agent workflows — a full four-generation arc of backend engineering.</p>
 
       <div class="about-figure zh">
-        前置 <b>Java / Go</b> 经验是地基 — 微服务架构、消息中间件、Flink 实时流、JVM 调优、SQL 优化 — 上层叠加 <b>LLM 多代理 / ML 集成 / RAG / CV</b> 等 AI 工程化能力，一个人能从「接 ODPS 表 → 设计实时管道 → 编排 LLM Agent → 输出可解释信号 → 前端可视化」打穿全栈。
+        前置 <b>Java / Go</b> 经验是地基 — 微服务架构、消息中间件、Flink 实时流、JVM 排障、SQL 优化 — 上层叠加 <b>LLM 多代理 / ML 集成 / RAG / CV</b> 等 AI 工程化能力，一个人能从「接 ODPS 表 → 设计实时管道 → 编排 LLM Agent → 输出可解释信号 → 前端可视化」打穿全栈。
       </div>
       <div class="about-figure en">
-        <b>Java / Go</b> is the foundation — microservices, messaging, Flink streaming, JVM tuning, SQL optimization — with <b>LLM multi-agent / ML / RAG / CV</b> on top. One person who can go from ODPS tables → realtime pipelines → LLM agent orchestration → explainable signals → frontend visualization.
+        <b>Java / Go</b> is the foundation — microservices, messaging, Flink streaming, JVM troubleshooting, SQL optimization — with <b>LLM multi-agent / ML / RAG / CV</b> on top. One person who can go from ODPS tables → realtime pipelines → LLM agent orchestration → explainable signals → frontend visualization.
       </div>
 
       <div class="stats">
@@ -808,8 +808,8 @@ footer{border-top:1px solid var(--line);padding:56px 24px 60px;text-align:center
       <div class="stackgrid" style="margin-top:28px">
         <div class="stackcard">
           <h4><span class="fdot" style="background:#2d5cb8"></span>Java 2011–Now</h4>
-          <p class="zh" style="color:var(--sub);font-size:.88rem;line-height:1.7">Spring Boot / Cloud Gateway / MyBatis / JPA / Hibernate / JUC / JVM 调优。2011–2020 Java 6/7/8 为主业；2020–2023 主业为 Go，Java 未断。2021 起自研用 Java 17；2023 起 DigiPlus Java 17 认证网关 / Flink，自研 TradePilot 用 Java 21。覆盖支付、风控、仓储、消费金融、制药、ERP、银行授信。</p>
-          <p class="en" style="color:var(--sub);font-size:.88rem;line-height:1.7">Spring Boot / Cloud Gateway / MyBatis / JPA / Hibernate / JUC / JVM tuning. Java 6/7/8 as the day job through 2020; Go was primary 2020–2023 without dropping Java. Java 17 on independent work from 2021; Java 17 gateway / Flink at DigiPlus and Java 21 on independent TradePilot from 2023. Payments, risk, WMS, consumer finance, pharma, ERP, bank credit.</p>
+          <p class="zh" style="color:var(--sub);font-size:.88rem;line-height:1.7">Spring Boot / Cloud Gateway / MyBatis / JPA / Hibernate / JUC / JVM 排障。2011–2020 Java 6/7/8 为主业；2020–2023 主业为 Go，Java 未断。2021 起自研用 Java 17；2023 起 DigiPlus Java 17 认证网关 / Flink，自研 TradePilot 用 Java 21。覆盖支付、风控、仓储、消费金融、制药、ERP、银行授信。JVM 排障：补齐 Spring Boot 2.7 + Micrometer 的 JVM 指标暴露 — 定位到 MeterBinder 未绑定 MeterRegistry，用 SmartInitializingSingleton 统一 bindTo，JVM 面板恢复。</p>
+          <p class="en" style="color:var(--sub);font-size:.88rem;line-height:1.7">Spring Boot / Cloud Gateway / MyBatis / JPA / Hibernate / JUC / JVM troubleshooting. Java 6/7/8 as the day job through 2020; Go was primary 2020–2023 without dropping Java. Java 17 on independent work from 2021; Java 17 gateway / Flink at DigiPlus and Java 21 on independent TradePilot from 2023. Payments, risk, WMS, consumer finance, pharma, ERP, bank credit. JVM troubleshooting: restored missing JVM metrics on Spring Boot 2.7 + Micrometer — traced to MeterBinders never bound to the MeterRegistry, fixed by binding them all in a SmartInitializingSingleton; the JVM dashboard came back.</p>
         </div>
         <div class="stackcard">
           <h4><span class="fdot" style="background:var(--t-t)"></span>Go 2020–Now</h4>
@@ -914,7 +914,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 60px;text-align:center
             <li>🕸 <span class="zh">NetworkX 知识图谱 + 风险评分引擎 — 识别可疑交易 / 作弊广告点击 / 异常存提 / KOL 网络拓扑 / collusion clustering / multi-account 关联。</span><span class="en">NetworkX knowledge graph + risk scoring: suspicious trades, ad-click fraud, deposit/withdraw anomalies, KOL topology, collusion clustering, multi-account links.</span></li>
             <li>🚀 <span class="zh">27 热点 Job 并行预热 — 冷启从 600s+ 压到 60–120s，30min TTL 缓存命中 &lt;300ms。</span><span class="en">27 parallel warmup jobs: cold start 600s+ → 60–120s; 30min TTL cache hits &lt;300ms.</span></li>
             <li>📊 <span class="zh">16 可视化 Panel — Risk Radar / Transaction Pattern / Anomaly Stream / KOL Network / Wool Hunter (XGBoost AUC 0.967) / AML 等。</span><span class="en">16 panels — Risk Radar / Transaction Pattern / Anomaly Stream / KOL Network / Wool Hunter (XGBoost AUC 0.967) / AML.</span></li>
-            <li>⚠ <span class="zh">Flink 实时风控 — Java DataStream + CEP：5 min 窗口连续 10 笔 same price+amount 触发警报，RocksDB state + 增量 checkpoint + externalized retention。</span><span class="en">Flink DataStream + CEP: 10 same-price+amount trades in 5 min fires an alert; RocksDB + incremental checkpoint + externalized retention.</span></li>
+            <li>⚠ <span class="zh">Flink 实时风控 — Java DataStream + CEP，接入日均 4.2 亿订单事件（平均约 4,800 条/秒）：5 min 窗口内连续 10 笔同价同额触发告警；RocksDB State + 增量 Checkpoint + externalized retention。</span><span class="en">Flink DataStream + CEP over 420M order events a day (about 4,800 events/s on average): 10 same-price+amount trades in 5 min fires an alert; RocksDB + incremental checkpoint + externalized retention.</span></li>
             <li>🛠 <span class="zh">DataWorks 调度治理：编写 _di / _wi / _mi 三粒度留存表 INSERT，以及 SelectDB/Doris DDL 转换。</span><span class="en">DataWorks: _di/_wi/_mi retention INSERT scripts plus SelectDB/Doris DDL conversion.</span></li>
           </ul>
           <div class="envtags">
@@ -1065,7 +1065,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 60px;text-align:center
             <li>🔐 <span class="zh">三产品统一 Java 认证网关 + SSO；前端共用同一 JWT，禁止浏览器直连 Python 服务。</span><span class="en">Single Java auth gateway + SSO; one JWT; no browser-to-Python bypass.</span></li>
             <li>🚦 <span class="zh">Nginx 统一入口 + IP 限流；可切换 TLS。</span><span class="en">Nginx front door + IP rate limit; optional TLS.</span></li>
             <li>📨 <span class="zh">Go Worker 消费通知类 Kafka topic（SMTP + Telegram）；其余 topic 只写回执（业务已在 Python 完成）；cron 由 Go 触发、Python 执行。</span><span class="en">Go worker: real SMTP + Telegram on the notification topic; other topics write receipts only (Python already ran the work); cron = Go WHEN, Python HOW.</span></li>
-            <li>🗄 <span class="zh">Redis 用于会话 / Agent 状态 / 租户限流 / 审批锁。未配置时诚实 no-op；审批竞态另有数据库原子更新兜底。</span><span class="en">Redis for session / agent state / tenant rate limit / approval lock. Honest no-op when unset; DB atomic update as last race guard.</span></li>
+            <li>🗄 <span class="zh">Redis 用于会话 / Agent 状态 / 租户限流 / 审批锁；审批并发另用数据库原子更新兜底；Redis 未配置时限流明确降级，不假装仍在生效。</span><span class="en">Redis for session / agent state / tenant rate limit / approval lock. DB atomic update guards concurrent approvals; without Redis, rate limiting is explicitly degraded rather than pretending to still apply.</span></li>
             <li>🧩 <span class="zh">领域模型覆盖项目 / Agent / 工作流 / 任务；套餐配额与执行类权限可调。</span><span class="en">Domain: project / agent / workflow / task; plan quotas and execution permissions are patchable.</span></li>
             <li>🤝 <span class="zh">统一对话入口按产品上下文路由到各 Python AI Gateway，并保留各产品原有 API 形状。</span><span class="en">Unified chat entry routes by product context to each Python AI gateway, keeping existing API shapes.</span></li>
             <li>🎛 <span class="zh">Prompt / 模型路由 / 租户限流与成本边界；高风险工具 HITL 审批；日志审计与灰度。日常用 Cursor / Claude Code 做重构、补测与排障，不盲信生成代码。</span><span class="en">Prompt / model routing / tenant rate limits and cost caps; HITL for high-risk tools; audit logs and canaries. Daily Cursor / Claude Code for refactor / tests / triage — generated code is reviewed, not trusted blindly.</span></li>
@@ -1442,8 +1442,8 @@ footer{border-top:1px solid var(--line);padding:56px 24px 60px;text-align:center
             <li class="en">Spring MVC REST with consistent APIs, error codes, and versioning.</li>
             <li class="zh">Java 8 Lambda / 增强并发用于集合与数组操作。</li>
             <li class="en">Java 8 lambdas and concurrency utilities for collections and arrays.</li>
-            <li class="zh">Hibernate + HQL；乐观锁防超卖、悲观锁处理扣减。</li>
-            <li class="en">Hibernate + HQL; optimistic lock against oversell, pessimistic lock on deduct.</li>
+            <li class="zh">Hibernate + HQL；库存扣减用乐观锁防超卖 + 冲突重试，必须串行的扣减才走悲观锁。</li>
+            <li class="en">Hibernate + HQL; optimistic locking with retry on conflict against oversell; pessimistic locks only where deducts must be serialized.</li>
             <li class="zh">J2EE 模式：Singleton / Session Facade / Business Delegate / DAO。</li>
             <li class="en">Singleton, Session Facade, Business Delegate, DAO.</li>
             <li class="zh">SQL / PL/SQL 存储过程、函数、触发器、游标、序列、索引；日终结账、库存对账、报表批处理。</li>
