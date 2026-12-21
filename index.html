@@ -641,6 +641,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 60px;text-align:center
     <a class="indent" href="#p-digiinfo" data-target="experience"><span class="fdot" style="background:#6b4fa8"></span>DigiInfoMarket.ts</a>
     <a class="indent" href="#p-alphaodds" data-target="experience"><span class="fdot" style="background:#2d5cb8"></span>AlphaOdds.ts</a>
     <a class="indent" href="#p-infra" data-target="experience"><span class="fdot" style="background:#7080a0"></span>bigdata-infra.md</a>
+    <a class="indent" href="#p-adattr" data-target="experience"><span class="fdot" style="background:#0e7490"></span>ad-attribution.sql</a>
   </details>
   <details>
     <summary><span class="fold">▸</span>📁 earlier-roles/</summary>
@@ -1224,9 +1225,38 @@ footer{border-top:1px solid var(--line);padding:56px 24px 60px;text-align:center
             <li>📨 DataHub + Kafka — P99 &lt;200ms, <span class="zh">日吞吐 7+ 亿事件</span><span class="en">700M+ events/day</span>.</li>
             <li>📊 <span class="zh">MaxCompute SQL 性能调优规范（公司级）— 多个 ADS 任务从 4h+ 优化到 &lt;30 min。</span><span class="en">Company-wide MaxCompute SQL playbook — ADS jobs 4h+ → &lt;30 min.</span></li>
             <li>☁ <span class="zh">DataWorks 任务编排 — 任务依赖、口径治理、数据质量与 SLA；指标中台意识，避免口径漂移。</span><span class="en">DataWorks orchestration — deps, metric governance, data quality, SLAs; shared metric definitions.</span></li>
+            <li>🤖 <span class="zh">自助问数 Agent（生产在用）— 业务用自然语言查数、不写 SQL，取数需求逐步交给 Agent；汇总指标走 SelectDB 分钟级返回，明细下推数仓；结果直接送到电销等执行系统。</span><span class="en">Self-service data agent (in production) — business users query data in natural language without SQL; data-pull requests move to the agent step by step; aggregates served from SelectDB within a minute, detail pushed down to the warehouse; results go straight into execution systems such as telesales.</span></li>
+            <li>🧪 <span class="zh">模型上线必留对照组 — 实时干预模型对照实验，次日留存提升约 5 个百分点；标签准确率纳入考核，数据问题按线上故障逐单闭环。</span><span class="en">Every model launch keeps a control group — a real-time intervention model lifted next-day retention by about 5 percentage points in a controlled experiment; tag accuracy is a team KPI, and data issues are closed one by one like production incidents.</span></li>
           </ul>
           <div class="envtags">
             <span class="envtag">Apache Flink</span><span class="envtag">Spark / Spark SQL</span><span class="envtag">Hive / Iceberg</span><span class="envtag">Airflow</span><span class="envtag">Kafka</span><span class="envtag">RocketMQ</span><span class="envtag">ClickHouse</span>
+          </div>
+        </div>
+      </details>
+      <details class="proj" id="p-adattr">
+        <summary>
+          <span class="fdot" style="background:#0e7490"></span>
+          <span class="pname zh">广告投放数据与渠道归因</span>
+          <span class="pname en">Ad Delivery Data &amp; Channel Attribution</span>
+          <span class="pdesc zh">广告主侧（Big Data）</span>
+          <span class="pdesc en">Advertiser side (Big Data)</span>
+          <span class="fold">▸</span>
+        </summary>
+        <div class="pbody">
+          <h5><span class="zh">项目背景</span><span class="en">Background</span></h5>
+          <p class="zh">集团在多个媒体、联盟和社群渠道投放广告，日均 7.37 亿广告点击。需要回答四个问题：每个渠道带来多少注册、首充和留存；渠道 ROI 是多少；哪些是假量；哪些人群值得追投。</p>
+          <p class="en">The group buys ads across many media, affiliate and community channels — 737M ad clicks a day. Four questions to answer: how many sign-ups, first deposits and retained users each channel brings; each channel's ROI; which traffic is fake; which audiences are worth retargeting.</p>
+          <h5><span class="zh">职责范围</span><span class="en">What I owned</span></h5>
+          <ul>
+            <li>🔗 <span class="zh">数据链路 — 点击 / 曝光日志进 Kafka / DataHub，按数仓分层逐层加工：ODS 原始日志落库 → DWD 点击明细清洗、去重，设备号与 IP 标准化 → DWS 用户 × 渠道归因宽表 → ADS 渠道报表（CTR / CVR / CPA / ROI、D1 / D7 留存）。</span><span class="en">Data pipeline — click / impression logs into Kafka / DataHub, built layer by layer: ODS raw logs → DWD cleaned, de-duplicated clicks with normalized device IDs and IPs → DWS user × channel attribution table → ADS channel reports (CTR / CVR / CPA / ROI, D1 / D7 retention).</span></li>
+            <li>🎯 <span class="zh">广告归因 — 末次点击归因（Last Click），归因窗口与跨渠道去重规则统一按报表口径，避免不同报表数字对不上；输出点击 → 注册 → 首充 → 留存转化漏斗。</span><span class="en">Attribution — last-click attribution with one shared definition for attribution windows and cross-channel de-duplication, so reports agree; click → sign-up → first deposit → retention funnel.</span></li>
+            <li>🛡 <span class="zh">无效流量识别 — 图谱关联识别作弊点击、多账号与团伙（NetworkX 图连通分量）；羊毛党识别模型（XGBoost）AUC 0.967，用于渠道质量评估与假量剔除。</span><span class="en">Invalid traffic — graph linking finds click fraud, multi-accounting and rings (NetworkX connected components); bonus-abuser model (XGBoost) AUC 0.967 for channel quality scoring and removing fake traffic.</span></li>
+            <li>🔑 <span class="zh">ID 打通 — 以设备号、手机号、支付账号等标识建图，按连通分量做多账号关联（OneID / ID-Mapping 思路）。</span><span class="en">Identity linking — a graph over device IDs, phone numbers and payment accounts; connected components link one person's accounts (OneID / ID-mapping).</span></li>
+            <li>🏷 <span class="zh">人群标签 — 输出羊毛党、高价值、流失风险等用户标签，支撑运营人群圈选与追投决策。</span><span class="en">Audience tags — bonus-abuser, high-value and churn-risk tags for audience selection and retargeting decisions.</span></li>
+            <li>⚡ <span class="zh">性能优化 — 多个 ADS 任务从 4h+ 优化到 &lt;30 min：MAPJOIN、数据倾斜处理、ROW_NUMBER 去重、COUNT(*) 替代 COUNT DISTINCT。</span><span class="en">Performance — several ADS jobs from 4h+ to &lt;30 min: MAPJOIN, skew handling, ROW_NUMBER de-duplication, COUNT(*) instead of COUNT DISTINCT.</span></li>
+          </ul>
+          <div class="envtags">
+            <span class="envtag">Kafka / DataHub</span><span class="envtag">MaxCompute / Spark SQL</span><span class="envtag">DataWorks</span><span class="envtag">NetworkX</span><span class="envtag">XGBoost</span><span class="envtag">ClickHouse / Doris</span>
           </div>
         </div>
       </details>
